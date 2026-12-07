@@ -1,0 +1,703 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>七上数学第15课 · 直线、射线、线段与角</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+
+      :root {
+        --bg: #eef4fb;
+        --bg-grid: rgba(37, 99, 235, 0.07);
+        --card: #ffffff;
+        --ink: #12263f;
+        --ink-soft: #47617e;
+        --line: #c9dcf2;
+        --blue: #2563eb;
+        --blue-deep: #1d4ed8;
+        --blue-dark: #1e3a5f;
+        --sky: #e3eefc;
+        --sky-2: #d3e4fa;
+        --good: #15803d;
+        --good-bg: #e7f6ec;
+        --bad: #dc2626;
+        --bad-bg: #fdecec;
+        --warn: #b45309;
+        --warn-bg: #fdf3e0;
+        --warn-line: #f0c169;
+        --star: #f59e0b;
+        --star-off: #cbd5e1;
+        --shadow: 0 10px 28px rgba(30, 64, 175, 0.12);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1526;
+          --bg-grid: rgba(96, 165, 250, 0.08);
+          --card: #132238;
+          --ink: #e8f1fc;
+          --ink-soft: #9db8d4;
+          --line: #27405f;
+          --blue: #3b82f6;
+          --blue-deep: #60a5fa;
+          --blue-dark: #93c5fd;
+          --sky: #1a2f4d;
+          --sky-2: #21395c;
+          --good: #4ade80;
+          --good-bg: #123324;
+          --bad: #f87171;
+          --bad-bg: #3a1a1a;
+          --warn: #fbbf24;
+          --warn-bg: #33270e;
+          --warn-line: #92600f;
+          --star-off: #3b5878;
+          --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+        color: var(--ink);
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(var(--bg-grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+        background-size: 26px 26px;
+        line-height: 1.65;
+      }
+      .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+      .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+      .screen { display: none; }
+      .screen.active { display: block; animation: fadein .25s ease; }
+      @media (prefers-reduced-motion: reduce) { .screen.active { animation: none; } }
+      @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+      /* ---------- 首页 ---------- */
+      .crumb {
+        display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+        color: var(--blue-deep); background: var(--sky); border: 1px solid var(--line);
+        padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+      }
+      h1 { font-size: 30px; line-height: 1.3; margin: 0 0 6px; font-weight: 800; }
+      h1 .lesson { color: var(--blue); }
+      .subtitle { color: var(--ink-soft); font-size: 15px; margin: 0 0 22px; }
+
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px;
+      }
+      .card h2 { font-size: 17px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+      .card h2::before { content: ""; width: 5px; height: 18px; border-radius: 3px; background: var(--blue); }
+      .keypoints { list-style: none; margin: 0; padding: 0; }
+      .keypoints li { display: flex; gap: 10px; padding: 9px 0; border-top: 1px dashed var(--line); font-size: 15px; }
+      .keypoints li:first-child { border-top: none; padding-top: 2px; }
+      .keypoints .kn {
+        flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
+        background: var(--blue); color: #fff; font-size: 13px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center; margin-top: 2px;
+      }
+      .keypoints b { color: var(--blue-deep); }
+
+      .howto { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
+      .howto span {
+        font-size: 13px; color: var(--ink-soft); background: var(--card);
+        border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+      }
+      .howto span b { color: var(--ink); }
+
+      .btn {
+        display: block; width: 100%; border: none; cursor: pointer;
+        background: var(--blue); color: #fff; font-size: 17px; font-weight: 700;
+        padding: 14px 20px; border-radius: 14px; font-family: inherit;
+        transition: background .15s ease, transform .1s ease;
+      }
+      .btn:hover { background: var(--blue-deep); }
+      .btn:active { transform: scale(.985); }
+      .btn:disabled { background: var(--star-off); cursor: not-allowed; }
+      .btn.ghost { background: var(--card); color: var(--blue-deep); border: 1.5px solid var(--blue); }
+      .btn.ghost:hover { background: var(--sky); }
+
+      /* ---------- 答题页 ---------- */
+      .progress-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; margin-bottom: 8px; }
+      .progress-head .lvl { font-weight: 700; font-size: 16px; }
+      .progress-head .score { color: var(--ink-soft); }
+      .progress-head .score b { color: var(--good); }
+      .bar { height: 10px; background: var(--sky-2); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+      .bar i { display: block; height: 100%; background: var(--blue); border-radius: 999px; transition: width .35s ease; width: 0; }
+      @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+      .qcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+      .tag {
+        display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .03em;
+        color: #fff; background: var(--blue); border-radius: 6px; padding: 3px 10px; margin-bottom: 12px;
+      }
+      .tag.t-story { background: #0284c7; }
+      .tag.t-find { background: #0369a1; }
+      .tag.t-gen { background: #0e7490; }
+      .tag.t-trap { background: #1d4ed8; }
+      .stem { font-size: 18px; font-weight: 600; line-height: 1.6; margin: 0 0 18px; }
+      .stem .hl { color: var(--blue-deep); }
+
+      .options { display: grid; gap: 10px; }
+      .opt {
+        display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 12px 14px; font-size: 16.5px; font-family: inherit; color: var(--ink); cursor: pointer;
+        transition: border-color .12s ease, background .12s ease;
+      }
+      .opt:hover:not(:disabled) { border-color: var(--blue); background: var(--sky); }
+      .opt .letter {
+        flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+        border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center;
+        font-size: 14px; font-weight: 700; color: var(--ink-soft);
+      }
+      .opt:disabled { cursor: default; opacity: 1; }
+      .opt.right { border-color: var(--good); background: var(--good-bg); }
+      .opt.right .letter { background: var(--good); border-color: var(--good); color: #fff; }
+      .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .opt.wrong .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .opt.dim { opacity: .55; }
+
+      /* 填空 */
+      .fillrow { display: flex; gap: 10px; align-items: stretch; }
+      .fillrow input {
+        flex: 1; min-width: 0; font-size: 20px; padding: 10px 14px; font-family: inherit;
+        border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink);
+      }
+      .fillrow input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+      .fillrow .unit { align-self: center; font-size: 18px; font-weight: 600; }
+      .fillrow .btn { width: auto; padding: 10px 22px; font-size: 16px; }
+      .fill-note { font-size: 13.5px; color: var(--ink-soft); margin-top: 10px; }
+
+      /* 分类 / 判断 */
+      .cls-row, .jd-row {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+        background: var(--card);
+      }
+      .cls-row.bad-row, .jd-row.bad-row { border-color: var(--bad); background: var(--bad-bg); }
+      .cls-row.ok-row, .jd-row.ok-row { border-color: var(--good); background: var(--good-bg); }
+      .cls-num { font-size: 20px; font-weight: 700; min-width: 52px; }
+      .jd-text { flex: 1 1 100%; font-size: 16px; font-weight: 600; }
+      .seg { display: flex; gap: 6px; margin-left: auto; }
+      .seg button {
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 9px; padding: 6px 14px; font-size: 15px; font-weight: 600;
+        font-family: inherit; cursor: pointer; min-height: 2.75rem; min-width: 3.4rem;
+      }
+      .seg button.sel { background: var(--blue); border-color: var(--blue); color: #fff; }
+      .seg button:disabled { cursor: default; }
+      .row-verdict { font-size: 13.5px; font-weight: 700; width: 100%; display: none; }
+      .row-verdict.show { display: block; }
+      .row-verdict.ok { color: var(--good); }
+      .row-verdict.no { color: var(--bad); }
+
+      /* 反馈 */
+      .feedback { display: none; margin-top: 18px; border-radius: 12px; padding: 16px; }
+      .feedback.show { display: block; animation: fadein .25s ease; }
+      .feedback.ok { background: var(--good-bg); border: 1px solid var(--good); }
+      .feedback.no { background: var(--bad-bg); border: 1px solid var(--bad); }
+      .fb-title { font-size: 17px; font-weight: 800; margin: 0 0 8px; }
+      .feedback.ok .fb-title { color: var(--good); }
+      .feedback.no .fb-title { color: var(--bad); }
+      .fb-explain { font-size: 15px; margin: 0 0 10px; }
+      .fb-explain b { font-weight: 700; }
+      .fb-pitfall {
+        font-size: 14.5px; font-weight: 600; color: var(--warn);
+        background: var(--warn-bg); border: 1px solid var(--warn-line);
+        border-radius: 9px; padding: 9px 12px; margin: 0;
+      }
+      .next-zone { margin-top: 16px; display: none; }
+      .next-zone.show { display: block; }
+
+      /* ---------- 结算页 ---------- */
+      .stars { text-align: center; font-size: 52px; letter-spacing: 8px; line-height: 1.2; margin: 6px 0 2px; }
+      .stars .on { color: var(--star); }
+      .stars .off { color: var(--star-off); }
+      .result-title { text-align: center; font-size: 24px; font-weight: 800; margin: 4px 0; }
+      .result-sub { text-align: center; color: var(--ink-soft); font-size: 15px; margin: 0 0 20px; }
+      .result-sub b { color: var(--ink); font-size: 18px; }
+      .wrongbook h2 { font-size: 17px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+      .wrongbook h2::before { content: ""; width: 5px; height: 18px; border-radius: 3px; background: var(--bad); }
+      .wrong-item { border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; background: var(--card); }
+      .wrong-item .wq { font-weight: 700; font-size: 15.5px; margin: 0 0 8px; }
+      .wrong-item p { margin: 4px 0; font-size: 14.5px; }
+      .wrong-item .mine { color: var(--bad); }
+      .wrong-item .right-ans { color: var(--good); font-weight: 600; }
+      .wrong-item .pit { color: var(--warn); font-weight: 600; }
+      .all-right { text-align: center; font-size: 16px; padding: 18px 0 6px; }
+      .result-btns { display: grid; gap: 10px; margin-top: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ① 首页 -->
+      <section class="screen active" id="screen-home">
+        <span class="crumb">第六章 · 几何图形初步</span>
+        <h1>七年级上册 · 数学闯关<br /><span class="lesson">第 15 课 直线、射线、线段与角</span></h1>
+        <p class="subtitle">12 关闯过去，直线、射线、线段和角就拿下了。其中 3 关是程序现场出题，数字每次打开都不一样，背答案没用。</p>
+
+        <div class="card">
+          <h2>本课重点</h2>
+          <ul class="keypoints">
+            <li><span class="kn">1</span><span>两个<b>基本事实</b>：经过两点有一条直线，并且只有一条直线（<b>两点确定一条直线</b>）；两点之间的所有连线中，<b>线段最短</b>。</span></li>
+            <li><span class="kn">2</span><span><b>直线</b>没有端点，<b>射线</b>只有一个端点，<b>线段</b>有两个端点。点 M 是线段 AB 的<b>中点</b>时，AM = MB = ½AB。</span></li>
+            <li><span class="kn">3</span><span><b>角</b>由两条有公共端点的射线组成；用三个大写字母表示角时，<b>顶点字母写在中间</b>。度分秒换算：<b>1° = 60′，1′ = 60″</b>。</span></li>
+            <li><span class="kn">4</span><span><b>角平分线</b>把一个角分成两个相等的角；和为 <b>90°</b> 的两角<b>互为余角</b>，和为 <b>180°</b> 的两角<b>互为补角</b>；同角（或等角）的余角相等、补角相等。</span></li>
+          </ul>
+        </div>
+
+        <div class="howto">
+          <span>共 <b>12 关</b></span>
+          <span>选择 · 填空 · 分类 · 判断 · 程序出题</span>
+          <span>每题都有<b>解析 + 易错点</b></span>
+          <span>错题自动进<b>错题本</b></span>
+        </div>
+
+        <button class="btn" id="btn-start">开始闯关 →</button>
+      </section>
+
+      <!-- ② 答题页 -->
+      <section class="screen" id="screen-quiz">
+        <div class="progress-head">
+          <span class="lvl" id="progress-level">第 1 / 12 关</span>
+          <span class="score">已答对 <b id="progress-score">0</b> 题</span>
+        </div>
+        <div class="bar"><i id="progress-bar"></i></div>
+        <div class="qcard" id="qcard"></div>
+      </section>
+
+      <!-- ③ 结算页 -->
+      <section class="screen" id="screen-result">
+        <div class="card">
+          <div class="stars" id="stars"></div>
+          <p class="result-title" id="result-title"></p>
+          <p class="result-sub" id="result-sub"></p>
+          <div class="wrongbook" id="wrongbook"></div>
+          <div class="result-btns">
+            <button class="btn" id="btn-replay">再玩一次</button>
+            <button class="btn ghost" id="btn-home">回到首页</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <script>
+      "use strict";
+      var LETTERS = ["A", "B", "C", "D"];
+      var state = { idx: 0, correct: 0, wrong: [], questions: [] };
+
+      function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      /* ============ 题目（Q5、Q8 每次打开随机生成） ============ */
+      function buildQuestions() {
+        var ab3 = randInt(4, 15) * 2;
+        var mode7 = randInt(0, 1), ang7 = randInt(15, 75);
+        var q7 = mode7 === 0 ? {
+          tag: "程序出题 · 填空", cls: "t-gen",
+          stem: "一个角是 " + ang7 + "°，它的余角是多少度？",
+          kind: "fill",
+          unit: "°",
+          fillAnswer: 90 - ang7,
+          fillAnswerText: (90 - ang7) + "°",
+          explain: "解析思路：两个角的和是 90° 时互为余角，所以这个角的余角 = 90° − " + ang7 + "° = " + (90 - ang7) + "°。这道题的角度是程序现场出的，每次打开都不一样。",
+          pitfall: "易错：余角配 90°、补角配 180°，先看清问的是余角还是补角再做减法。"
+        } : {
+          tag: "程序出题 · 填空", cls: "t-gen",
+          stem: "一个角是 " + ang7 + "°，它的补角是多少度？",
+          kind: "fill",
+          unit: "°",
+          fillAnswer: 180 - ang7,
+          fillAnswerText: (180 - ang7) + "°",
+          explain: "解析思路：两个角的和是 180° 时互为补角，所以这个角的补角 = 180° − " + ang7 + "° = " + (180 - ang7) + "°。这道题的角度是程序现场出的，每次打开都不一样。",
+          pitfall: "易错：余角配 90°、补角配 180°，先看清问的是余角还是补角再做减法。"
+        };
+        var v11 = randInt(0, 1), d11 = randInt(2, 9), m11 = randInt(2, 59);
+        var q11 = v11 === 0 ? {
+          tag: "程序出题 · 填空", cls: "t-gen",
+          stem: d11 + "° 等于多少分？（1° = 60′）",
+          kind: "fill",
+          unit: "′",
+          fillAnswer: d11 * 60,
+          fillAnswerText: (d11 * 60) + "′",
+          explain: "解析思路：1° = 60′，把度化成分要乘 60：" + d11 + " × 60 = " + (d11 * 60) + "，所以 " + d11 + "° = " + (d11 * 60) + "′。这道题的数字是程序现场出的，每次打开都不一样。",
+          pitfall: "易错：度分秒是六十进制，换算乘的是 60，不是 100。"
+        } : {
+          tag: "程序出题 · 填空", cls: "t-gen",
+          stem: m11 + "′ 等于多少秒？（1′ = 60″）",
+          kind: "fill",
+          unit: "″",
+          fillAnswer: m11 * 60,
+          fillAnswerText: (m11 * 60) + "″",
+          explain: "解析思路：1′ = 60″，把分化成秒要乘 60：" + m11 + " × 60 = " + (m11 * 60) + "，所以 " + m11 + "′ = " + (m11 * 60) + "″。这道题的数字是程序现场出的，每次打开都不一样。",
+          pitfall: "易错：度分秒是六十进制，换算乘的是 60，不是 100。"
+        };
+        return [
+          {
+            tag: "基本事实 · 选择", cls: "",
+            stem: "要把一根细木条固定在墙上，让它不能再转动，至少需要几颗钉子？依据的基本事实是？",
+            kind: "choice",
+            options: ["1 颗；两点之间，线段最短", "2 颗；两点确定一条直线", "2 颗；两点之间，线段最短", "1 颗；两点确定一条直线"],
+            answer: 1,
+            explain: "解析思路：木条相当于一条直线，一颗钉子只钉住一个点，木条还能绕着它转；钉上第二颗，位置就完全定死了。这就是基本事实：经过两点有一条直线，并且只有一条直线，简称两点确定一条直线。",
+            pitfall: "易错：「两点确定一条直线」管的是定位置，「两点之间线段最短」管的是比长短，别张冠李戴。"
+          },
+          {
+            tag: "概念 · 选择", cls: "t-trap",
+            stem: "下列说法中，正确的是哪一句？",
+            kind: "choice",
+            options: ["射线 AB 和射线 BA 是同一条射线", "线段 AB 和线段 BA 是同一条线段", "直线 AB 比线段 AB 长", "把线段 AB 延长，就能得到一条直线"],
+            answer: 1,
+            explain: "解析关键：线段没有方向，AB 和 BA 说的是同一条线段。射线有方向，端点字母要写在最前面，射线 AB 从 A 出发、射线 BA 从 B 出发，不是同一条；直线没有端点、不能量长短，没法和线段比长短；线段延长后得到的是射线或更长的线段，成不了直线。",
+            pitfall: "易错：写射线时端点字母必须在前，射线 AB 和射线 BA 是两条不同的射线，这是考试最爱挖的坑。"
+          },
+          {
+            tag: "程序出题 · 填空", cls: "t-gen",
+            stem: "线段 AB 长 " + ab3 + " cm，点 M 是线段 AB 的中点，那么 AM 长多少 cm？",
+            kind: "fill",
+            unit: "cm",
+            fillAnswer: ab3 / 2,
+            fillAnswerText: (ab3 / 2) + " cm",
+            explain: "解析思路：中点把一条线段分成两条一样长的线段，所以 AM = AB ÷ 2 = " + ab3 + " ÷ 2 = " + (ab3 / 2) + " cm。这道题的线段长度是程序现场出的，每次打开都不一样。",
+            pitfall: "易错：中点分出的两段相等，AM 和 MB 一样长；算出一半后，别又把答案写成整条线段的长。"
+          },
+          {
+            tag: "基本事实 · 选择", cls: "t-story",
+            stem: "下列现象中，运用了基本事实「两点之间，线段最短」的是？",
+            kind: "choice",
+            options: ["把弯曲的河道改直，缩短了航程", "植树时先在头尾定两个点，再拉直绳子对齐", "用两颗钉子把木条固定在墙上", "量桌子长度时，把卷尺拉直再读数"],
+            answer: 0,
+            explain: "解析关键：河道改直，相当于在起点和终点之间取了最短的那条线，正是两点之间线段最短。其余三个现象用的是「两点确定一条直线」：先定两个点，才能定出一条直的线。",
+            pitfall: "易错：看到「定点、拉直、对齐」多半是两点确定一条直线；看到「抄近路、缩短距离」才是线段最短。"
+          },
+          {
+            tag: "概念 · 选择", cls: "t-trap",
+            stem: "下列说法中，正确的是哪一句？",
+            kind: "choice",
+            options: ["平角就是一条直线", "角的两边画得越长，角就越大", "周角就是一条射线", "角的大小只看两边张开的程度，和边的长短无关"],
+            answer: 3,
+            explain: "解析思路：角的大小由两边张开的程度决定，把边画长画短，张开程度没变，角就不变。平角的两条边在一条直线上，但它有顶点、是一个角，不是直线；周角的两条边重合在一起，也不是一条射线。",
+            pitfall: "易错：角的边是射线，本来就没有长短，谈不上「边越长角越大」。"
+          },
+          {
+            tag: "分类 · 互动", cls: "",
+            stem: "把下面 6 个角按大小分类：每个角度选出它属于「锐角」「直角」还是「钝角」，全选完再提交。",
+            kind: "classify",
+            items: [
+              { text: "25°", cat: "锐角" },
+              { text: "90°", cat: "直角" },
+              { text: "108°", cat: "钝角" },
+              { text: "89°", cat: "锐角" },
+              { text: "179°", cat: "钝角" },
+              { text: "53°", cat: "锐角" }
+            ],
+            explain: "解析要点：小于 90° 的是锐角：25°、89°、53°；等于 90° 的是直角：90°；大于 90° 且小于 180° 的是钝角：108°、179°。分类的分界线就两条：90° 和 180°。",
+            pitfall: "易错：89° 只比 90° 小 1°，还是锐角；179° 再大也是钝角，没到 180° 就不是平角。"
+          },
+          q7,
+          {
+            tag: "角平分线 · 选择", cls: "",
+            stem: "射线 OC 是 ∠AOB 的平分线，∠AOB = 80°，那么 ∠AOC 是多少度？",
+            kind: "choice",
+            options: ["20°", "40°", "80°", "160°"],
+            answer: 1,
+            explain: "解析关键：角平分线从角的顶点出发，把一个角分成两个相等的角，所以 ∠AOC = ∠AOB ÷ 2 = 80° ÷ 2 = 40°。",
+            pitfall: "易错：平分就是对半分，∠AOC 是原来角的一半，别写成和 ∠AOB 一样大。"
+          },
+          {
+            tag: "度分秒 · 选择", cls: "",
+            stem: "1.25° 等于多少分？",
+            kind: "choice",
+            options: ["75 分", "125 分", "65 分", "12.5 分"],
+            answer: 0,
+            explain: "解析思路：1° = 60′，把度化成分要乘 60：1.25 × 60 = 75，所以 1.25° = 75′。也可以拆开算：1° = 60′，0.25° = 15′，合起来正好 75′。",
+            pitfall: "易错：度分秒是六十进制，不是十进制，1.25° 不是 125 分。"
+          },
+          {
+            tag: "快速判断", cls: "",
+            stem: "三句话，逐句判断对错，全选完再提交。",
+            kind: "judge",
+            items: [
+              { text: "① 「连接两点的线段的长度，叫做这两点间的距离」", answer: true },
+              { text: "② 「射线 AB 和射线 BA 表示同一条射线」", answer: false },
+              { text: "③ 「如果两个角互为补角，那么这两个角一定都是钝角」", answer: false }
+            ],
+            explain: "解析逐句看：① 对，两点间的距离就是连接两点线段的长度，是一个数值；② 错，射线 AB 的端点是 A，射线 BA 的端点是 B，方向不同，不是同一条；③ 错，互补只要求两个角的和是 180°，可以一个锐角配一个钝角，也可以是两个直角。",
+            pitfall: "易错：第 ③ 句最容易上当——互补看的是和，不要求两个角一样大，更不要求都是钝角。"
+          },
+          q11,
+          {
+            tag: "综合 · 选择", cls: "t-find",
+            stem: "一个角的补角是它的余角的 3 倍，这个角是多少度？",
+            kind: "choice",
+            options: ["30°", "45°", "60°", "75°"],
+            answer: 1,
+            explain: "解析分步：设这个角是 x°，它的余角是 (90 − x)°，补角是 (180 − x)°。按题意列式：180 − x = 3(90 − x)，解得 x = 45。验算一下：45° 的余角是 45°，补角是 135°，正好是 3 倍，对上了。",
+            pitfall: "易错：同一个角，余角用 90 减、补角用 180 减，两个式子别写混。"
+          }
+        ];
+      }
+
+      /* ============ 屏幕切换 ============ */
+      function showScreen(id) {
+        var screens = document.querySelectorAll(".screen");
+        for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
+        document.getElementById(id).classList.add("active");
+        window.scrollTo(0, 0);
+      }
+
+      function updateProgress() {
+        document.getElementById("progress-level").textContent = "第 " + (state.idx + 1) + " / 12 关";
+        document.getElementById("progress-score").textContent = state.correct;
+        document.getElementById("progress-bar").style.width = (state.idx / 12 * 100) + "%";
+      }
+
+      function feedbackHTML(q, ok, extraHTML) {
+        return '<div class="feedback show ' + (ok ? "ok" : "no") + '">' +
+          '<p class="fb-title">' + (ok ? "✓ 答对了！" : "✗ 差一点，看看解析") + "</p>" +
+          (extraHTML || "") +
+          '<p class="fb-explain"><b>解析：</b>' + esc(q.explain) + "</p>" +
+          '<p class="fb-pitfall">' + esc(q.pitfall) + "</p></div>" +
+          '<div class="next-zone show"><button class="btn" id="btn-next">' +
+          (state.idx === 11 ? "看成绩 →" : "下一关 →") + "</button></div>";
+      }
+
+      function bindNext() {
+        document.getElementById("btn-next").addEventListener("click", function () {
+          state.idx++;
+          if (state.idx >= 12) { showResult(); }
+          else { updateProgress(); renderQuestion(); }
+        });
+      }
+
+      function recordWrong(q, mineText, rightText) {
+        state.wrong.push({ stem: q.stem, mine: mineText, right: rightText, explain: q.explain, pitfall: q.pitfall });
+      }
+
+      function finishQuestion(q, ok) {
+        if (ok) state.correct++;
+        document.getElementById("progress-score").textContent = state.correct;
+        document.getElementById("progress-bar").style.width = ((state.idx + 1) / 12 * 100) + "%";
+      }
+
+      /* ============ 各题型渲染 ============ */
+      function renderQuestion() {
+        var q = state.questions[state.idx];
+        var box = document.getElementById("qcard");
+        var head = '<span class="tag ' + q.cls + '">' + esc(q.tag) + '</span><p class="stem">' + esc(q.stem) + "</p>";
+        if (q.kind === "choice") renderChoice(box, q, head);
+        else if (q.kind === "fill") renderFill(box, q, head);
+        else if (q.kind === "classify") renderClassify(box, q, head);
+        else if (q.kind === "judge") renderJudge(box, q, head);
+      }
+
+      function renderChoice(box, q, head) {
+        var html = head + '<div class="options">';
+        for (var i = 0; i < q.options.length; i++) {
+          html += '<button class="opt" data-i="' + i + '"><span class="letter">' + LETTERS[i] + '</span><span>' + esc(q.options[i]) + "</span></button>";
+        }
+        html += '</div><div id="fb-zone"></div>';
+        box.innerHTML = html;
+        var opts = box.querySelectorAll(".opt");
+        opts.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var picked = parseInt(btn.getAttribute("data-i"), 10);
+            var ok = picked === q.answer;
+            opts.forEach(function (b, j) {
+              b.disabled = true;
+              if (j === q.answer) b.classList.add("right");
+              else if (j === picked) b.classList.add("wrong");
+              else b.classList.add("dim");
+            });
+            if (!ok) recordWrong(q, q.options[picked], q.options[q.answer]);
+            finishQuestion(q, ok);
+            document.getElementById("fb-zone").innerHTML = feedbackHTML(q, ok);
+            bindNext();
+          });
+        });
+      }
+
+      function renderFill(box, q, head) {
+        box.innerHTML = head +
+          '<div class="fillrow"><input id="fill-input" type="text" inputmode="text" autocomplete="off" placeholder="填数字，带符号" />' +
+          '<span class="unit">' + esc(q.unit) + '</span>' +
+          '<button class="btn" id="btn-fill">提交</button></div>' +
+          '<p class="fill-note">提示：负数别忘了写负号，比如 −5。</p><div id="fb-zone"></div>';
+        var input = document.getElementById("fill-input");
+        input.focus();
+        function submit() {
+          var raw = input.value.trim();
+          if (!raw) { input.focus(); return; }
+          var norm = raw.replace(/[−－–—]/g, "-").replace(/＋/g, "+").replace(/[℃元\s]/g, "");
+          var val = Number(norm);
+          var ok = !isNaN(val) && val === q.fillAnswer;
+          input.disabled = true;
+          document.getElementById("btn-fill").disabled = true;
+          if (!ok) recordWrong(q, raw + " " + q.unit, q.fillAnswerText);
+          finishQuestion(q, ok);
+          var extra = ok ? "" : '<p class="fb-explain">正确答案是 <b>' + esc(q.fillAnswerText) + "</b>。</p>";
+          document.getElementById("fb-zone").innerHTML = feedbackHTML(q, ok, extra);
+          bindNext();
+        }
+        document.getElementById("btn-fill").addEventListener("click", submit);
+        input.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
+      }
+
+      function renderClassify(box, q, head) {
+        var cats = ["锐角", "直角", "钝角"];
+        var html = head;
+        q.items.forEach(function (item, i) {
+          html += '<div class="cls-row" data-row="' + i + '"><span class="cls-num num">' + esc(item.text) + '</span><span class="seg">';
+          cats.forEach(function (c) {
+            html += '<button data-cat="' + c + '">' + c + "</button>";
+          });
+          html += '</span><span class="row-verdict"></span></div>';
+        });
+        html += '<button class="btn" id="btn-submit" disabled>全部选完才能提交</button><div id="fb-zone"></div>';
+        box.innerHTML = html;
+        var picked = {};
+        var rows = box.querySelectorAll(".cls-row");
+        rows.forEach(function (row) {
+          var i = row.getAttribute("data-row");
+          row.querySelectorAll(".seg button").forEach(function (b) {
+            b.addEventListener("click", function () {
+              row.querySelectorAll(".seg button").forEach(function (x) { x.classList.remove("sel"); });
+              b.classList.add("sel");
+              picked[i] = b.getAttribute("data-cat");
+              var done = Object.keys(picked).length === q.items.length;
+              var sb = document.getElementById("btn-submit");
+              sb.disabled = !done;
+              sb.textContent = done ? "提交" : "全部选完才能提交";
+            });
+          });
+        });
+        document.getElementById("btn-submit").addEventListener("click", function () {
+          var allOk = true, mistakes = [];
+          rows.forEach(function (row) {
+            var i = parseInt(row.getAttribute("data-row"), 10);
+            var item = q.items[i];
+            var mine = picked[i];
+            var okRow = mine === item.cat;
+            row.querySelectorAll(".seg button").forEach(function (b) { b.disabled = true; });
+            var v = row.querySelector(".row-verdict");
+            v.classList.add("show");
+            if (okRow) { row.classList.add("ok-row"); v.classList.add("ok"); v.textContent = "✓ 分对了"; }
+            else {
+              row.classList.add("bad-row"); v.classList.add("no");
+              v.textContent = "✗ 分错了，应属于「" + item.cat + "」";
+              allOk = false;
+              mistakes.push(item.text + "：你选了「" + mine + "」，应为「" + item.cat + "」");
+            }
+          });
+          document.getElementById("btn-submit").style.display = "none";
+          if (!allOk) recordWrong(q, mistakes.join("；"), "锐角：25°、89°、53°；直角：90°；钝角：108°、179°");
+          finishQuestion(q, allOk);
+          document.getElementById("fb-zone").innerHTML = feedbackHTML(q, allOk);
+          bindNext();
+        });
+      }
+
+      function renderJudge(box, q, head) {
+        var html = head;
+        q.items.forEach(function (item, i) {
+          html += '<div class="jd-row" data-row="' + i + '"><span class="jd-text">' + esc(item.text) + '</span>' +
+            '<span class="seg"><button data-v="true">对</button><button data-v="false">错</button></span>' +
+            '<span class="row-verdict"></span></div>';
+        });
+        html += '<button class="btn" id="btn-submit" disabled>全部判断完才能提交</button><div id="fb-zone"></div>';
+        box.innerHTML = html;
+        var picked = {};
+        var rows = box.querySelectorAll(".jd-row");
+        rows.forEach(function (row) {
+          var i = row.getAttribute("data-row");
+          row.querySelectorAll(".seg button").forEach(function (b) {
+            b.addEventListener("click", function () {
+              row.querySelectorAll(".seg button").forEach(function (x) { x.classList.remove("sel"); });
+              b.classList.add("sel");
+              picked[i] = b.getAttribute("data-v") === "true";
+              var done = Object.keys(picked).length === q.items.length;
+              var sb = document.getElementById("btn-submit");
+              sb.disabled = !done;
+              sb.textContent = done ? "提交" : "全部判断完才能提交";
+            });
+          });
+        });
+        document.getElementById("btn-submit").addEventListener("click", function () {
+          var allOk = true, mistakes = [];
+          var marks = ["①", "②", "③"];
+          rows.forEach(function (row) {
+            var i = parseInt(row.getAttribute("data-row"), 10);
+            var item = q.items[i];
+            var okRow = picked[i] === item.answer;
+            row.querySelectorAll(".seg button").forEach(function (b) { b.disabled = true; });
+            var v = row.querySelector(".row-verdict");
+            v.classList.add("show");
+            if (okRow) { row.classList.add("ok-row"); v.classList.add("ok"); v.textContent = "✓ 判断正确"; }
+            else {
+              row.classList.add("bad-row"); v.classList.add("no");
+              v.textContent = "✗ 判断错了，这句是「" + (item.answer ? "对" : "错") + "」的";
+              allOk = false;
+              mistakes.push("第" + marks[i] + "句：你选了「" + (picked[i] ? "对" : "错") + "」，应为「" + (item.answer ? "对" : "错") + "」");
+            }
+          });
+          document.getElementById("btn-submit").style.display = "none";
+          if (!allOk) recordWrong(q, mistakes.join("；"), "①对 ②错 ③错");
+          finishQuestion(q, allOk);
+          document.getElementById("fb-zone").innerHTML = feedbackHTML(q, allOk);
+          bindNext();
+        });
+      }
+
+      /* ============ 结算 ============ */
+      function showResult() {
+        document.getElementById("progress-bar").style.width = "100%";
+        var n = state.correct;
+        var starCount = n >= 11 ? 3 : n >= 8 ? 2 : n >= 5 ? 1 : 0;
+        var starsHTML = "";
+        for (var i = 0; i < 3; i++) starsHTML += '<span class="' + (i < starCount ? "on" : "off") + '">★</span>';
+        document.getElementById("stars").innerHTML = starsHTML;
+        var title = starCount === 3 ? "全关制霸，太稳了！" : starCount === 2 ? "闯关成功，就差一点满星" : starCount === 1 ? "过关了，错题再练练更稳" : "别灰心，看完错题本再战一局";
+        document.getElementById("result-title").textContent = title;
+        document.getElementById("result-sub").innerHTML = "本课共 12 关，你答对了 <b>" + n + "</b> 题";
+        var wb = document.getElementById("wrongbook");
+        if (state.wrong.length === 0) {
+          wb.innerHTML = '<p class="all-right">🎉 一道没错，错题本空空如也——第 15 课《直线、射线、线段与角》拿下！</p>';
+        } else {
+          var html = "<h2>错题本（" + state.wrong.length + " 道）</h2>";
+          state.wrong.forEach(function (w, i) {
+            html += '<div class="wrong-item"><p class="wq">' + (i + 1) + ". " + esc(w.stem) + "</p>" +
+              '<p class="mine">你的答案：' + esc(w.mine) + "</p>" +
+              '<p class="right-ans">正确答案：' + esc(w.right) + "</p>" +
+              "<p><b>解析：</b>" + esc(w.explain) + "</p>" +
+              '<p class="pit">' + esc(w.pitfall) + "</p></div>";
+          });
+          wb.innerHTML = html;
+        }
+        showScreen("screen-result");
+      }
+
+      function startGame() {
+        state = { idx: 0, correct: 0, wrong: [], questions: buildQuestions() };
+        updateProgress();
+        renderQuestion();
+        showScreen("screen-quiz");
+      }
+
+      document.getElementById("btn-start").addEventListener("click", startGame);
+      document.getElementById("btn-replay").addEventListener("click", startGame);
+      document.getElementById("btn-home").addEventListener("click", function () { showScreen("screen-home"); });
+    </script>
+  </body>
+</html>

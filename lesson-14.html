@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>七上数学第14课 · 立体图形与点线面体</title>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+
+      :root {
+        --bg: #eef4fb;
+        --bg-grid: rgba(37, 99, 235, 0.07);
+        --card: #ffffff;
+        --ink: #12263f;
+        --ink-soft: #47617e;
+        --line: #c9dcf2;
+        --blue: #2563eb;
+        --blue-deep: #1d4ed8;
+        --blue-dark: #1e3a5f;
+        --sky: #e3eefc;
+        --sky-2: #d3e4fa;
+        --good: #15803d;
+        --good-bg: #e7f6ec;
+        --bad: #dc2626;
+        --bad-bg: #fdecec;
+        --warn: #b45309;
+        --warn-bg: #fdf3e0;
+        --warn-line: #f0c169;
+        --star: #f59e0b;
+        --star-off: #cbd5e1;
+        --shadow: 0 10px 28px rgba(30, 64, 175, 0.12);
+        --radius: 16px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #0b1526;
+          --bg-grid: rgba(96, 165, 250, 0.08);
+          --card: #132238;
+          --ink: #e8f1fc;
+          --ink-soft: #9db8d4;
+          --line: #27405f;
+          --blue: #3b82f6;
+          --blue-deep: #60a5fa;
+          --blue-dark: #93c5fd;
+          --sky: #1a2f4d;
+          --sky-2: #21395c;
+          --good: #4ade80;
+          --good-bg: #123324;
+          --bad: #f87171;
+          --bad-bg: #3a1a1a;
+          --warn: #fbbf24;
+          --warn-bg: #33270e;
+          --warn-line: #92600f;
+          --star-off: #3b5878;
+          --shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+        }
+      }
+
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+        color: var(--ink);
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(var(--bg-grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--bg-grid) 1px, transparent 1px);
+        background-size: 26px 26px;
+        line-height: 1.65;
+      }
+      .num { font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+
+      .wrap { max-width: 640px; margin: 0 auto; padding: 20px 16px 48px; }
+      .screen { display: none; }
+      .screen.active { display: block; animation: fadein .25s ease; }
+      @media (prefers-reduced-motion: reduce) { .screen.active { animation: none; } }
+      @keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+      /* ---------- 首页 ---------- */
+      .crumb {
+        display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: .04em;
+        color: var(--blue-deep); background: var(--sky); border: 1px solid var(--line);
+        padding: 4px 12px; border-radius: 999px; margin-bottom: 14px;
+      }
+      h1 { font-size: 30px; line-height: 1.3; margin: 0 0 6px; font-weight: 800; }
+      h1 .lesson { color: var(--blue); }
+      .subtitle { color: var(--ink-soft); font-size: 15px; margin: 0 0 22px; }
+
+      .card {
+        background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+        box-shadow: var(--shadow); padding: 20px;
+      }
+      .card h2 { font-size: 17px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+      .card h2::before { content: ""; width: 5px; height: 18px; border-radius: 3px; background: var(--blue); }
+      .keypoints { list-style: none; margin: 0; padding: 0; }
+      .keypoints li { display: flex; gap: 10px; padding: 9px 0; border-top: 1px dashed var(--line); font-size: 15px; }
+      .keypoints li:first-child { border-top: none; padding-top: 2px; }
+      .keypoints .kn {
+        flex: 0 0 auto; width: 24px; height: 24px; border-radius: 50%;
+        background: var(--blue); color: #fff; font-size: 13px; font-weight: 700;
+        display: flex; align-items: center; justify-content: center; margin-top: 2px;
+      }
+      .keypoints b { color: var(--blue-deep); }
+
+      .howto { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 22px; }
+      .howto span {
+        font-size: 13px; color: var(--ink-soft); background: var(--card);
+        border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px;
+      }
+      .howto span b { color: var(--ink); }
+
+      .btn {
+        display: block; width: 100%; border: none; cursor: pointer;
+        background: var(--blue); color: #fff; font-size: 17px; font-weight: 700;
+        padding: 14px 20px; border-radius: 14px; font-family: inherit;
+        transition: background .15s ease, transform .1s ease;
+      }
+      .btn:hover { background: var(--blue-deep); }
+      .btn:active { transform: scale(.985); }
+      .btn:disabled { background: var(--star-off); cursor: not-allowed; }
+      .btn.ghost { background: var(--card); color: var(--blue-deep); border: 1.5px solid var(--blue); }
+      .btn.ghost:hover { background: var(--sky); }
+
+      /* ---------- 答题页 ---------- */
+      .progress-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 14px; margin-bottom: 8px; }
+      .progress-head .lvl { font-weight: 700; font-size: 16px; }
+      .progress-head .score { color: var(--ink-soft); }
+      .progress-head .score b { color: var(--good); }
+      .bar { height: 10px; background: var(--sky-2); border-radius: 999px; overflow: hidden; margin-bottom: 18px; }
+      .bar i { display: block; height: 100%; background: var(--blue); border-radius: 999px; transition: width .35s ease; width: 0; }
+      @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+      .qcard { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); padding: 20px; }
+      .tag {
+        display: inline-block; font-size: 12.5px; font-weight: 700; letter-spacing: .03em;
+        color: #fff; background: var(--blue); border-radius: 6px; padding: 3px 10px; margin-bottom: 12px;
+      }
+      .tag.t-story { background: #0284c7; }
+      .tag.t-find { background: #0369a1; }
+      .tag.t-gen { background: #0e7490; }
+      .tag.t-trap { background: #1d4ed8; }
+      .stem { font-size: 18px; font-weight: 600; line-height: 1.6; margin: 0 0 18px; }
+      .stem .hl { color: var(--blue-deep); }
+
+      .options { display: grid; gap: 10px; }
+      .opt {
+        display: flex; align-items: center; gap: 12px; width: 100%; text-align: left;
+        background: var(--card); border: 1.5px solid var(--line); border-radius: 12px;
+        padding: 12px 14px; font-size: 16.5px; font-family: inherit; color: var(--ink); cursor: pointer;
+        transition: border-color .12s ease, background .12s ease;
+      }
+      .opt:hover:not(:disabled) { border-color: var(--blue); background: var(--sky); }
+      .opt .letter {
+        flex: 0 0 auto; width: 28px; height: 28px; border-radius: 50%;
+        border: 1.5px solid var(--line); display: flex; align-items: center; justify-content: center;
+        font-size: 14px; font-weight: 700; color: var(--ink-soft);
+      }
+      .opt:disabled { cursor: default; opacity: 1; }
+      .opt.right { border-color: var(--good); background: var(--good-bg); }
+      .opt.right .letter { background: var(--good); border-color: var(--good); color: #fff; }
+      .opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+      .opt.wrong .letter { background: var(--bad); border-color: var(--bad); color: #fff; }
+      .opt.dim { opacity: .55; }
+
+      /* 填空 */
+      .fillrow { display: flex; gap: 10px; align-items: stretch; }
+      .fillrow input {
+        flex: 1; min-width: 0; font-size: 20px; padding: 10px 14px; font-family: inherit;
+        border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink);
+      }
+      .fillrow input:focus { outline: 2px solid var(--blue); outline-offset: 1px; border-color: var(--blue); }
+      .fillrow .unit { align-self: center; font-size: 18px; font-weight: 600; }
+      .fillrow .btn { width: auto; padding: 10px 22px; font-size: 16px; }
+      .fill-note { font-size: 13.5px; color: var(--ink-soft); margin-top: 10px; }
+
+      /* 分类 / 判断 */
+      .cls-row, .jd-row {
+        display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; margin-bottom: 10px;
+        background: var(--card);
+      }
+      .cls-row.bad-row, .jd-row.bad-row { border-color: var(--bad); background: var(--bad-bg); }
+      .cls-row.ok-row, .jd-row.ok-row { border-color: var(--good); background: var(--good-bg); }
+      .cls-num { font-size: 20px; font-weight: 700; min-width: 52px; }
+      .jd-text { flex: 1 1 100%; font-size: 16px; font-weight: 600; }
+      .seg { display: flex; gap: 6px; margin-left: auto; }
+      .seg button {
+        border: 1.5px solid var(--line); background: var(--card); color: var(--ink);
+        border-radius: 9px; padding: 6px 14px; font-size: 15px; font-weight: 600;
+        font-family: inherit; cursor: pointer; min-height: 2.75rem; min-width: 3.4rem;
+      }
+      .seg button.sel { background: var(--blue); border-color: var(--blue); color: #fff; }
+      .seg button:disabled { cursor: default; }
+      .row-verdict { font-size: 13.5px; font-weight: 700; width: 100%; display: none; }
+      .row-verdict.show { display: block; }
+      .row-verdict.ok { color: var(--good); }
+      .row-verdict.no { color: var(--bad); }
+
+      /* 反馈 */
+      .feedback { display: none; margin-top: 18px; border-radius: 12px; padding: 16px; }
+      .feedback.show { display: block; animation: fadein .25s ease; }
+      .feedback.ok { background: var(--good-bg); border: 1px solid var(--good); }
+      .feedback.no { background: var(--bad-bg); border: 1px solid var(--bad); }
+      .fb-title { font-size: 17px; font-weight: 800; margin: 0 0 8px; }
+      .feedback.ok .fb-title { color: var(--good); }
+      .feedback.no .fb-title { color: var(--bad); }
+      .fb-explain { font-size: 15px; margin: 0 0 10px; }
+      .fb-explain b { font-weight: 700; }
+      .fb-pitfall {
+        font-size: 14.5px; font-weight: 600; color: var(--warn);
+        background: var(--warn-bg); border: 1px solid var(--warn-line);
+        border-radius: 9px; padding: 9px 12px; margin: 0;
+      }
+      .next-zone { margin-top: 16px; display: none; }
+      .next-zone.show { display: block; }
+
+      /* ---------- 结算页 ---------- */
+      .stars { text-align: center; font-size: 52px; letter-spacing: 8px; line-height: 1.2; margin: 6px 0 2px; }
+      .stars .on { color: var(--star); }
+      .stars .off { color: var(--star-off); }
+      .result-title { text-align: center; font-size: 24px; font-weight: 800; margin: 4px 0; }
+      .result-sub { text-align: center; color: var(--ink-soft); font-size: 15px; margin: 0 0 20px; }
+      .result-sub b { color: var(--ink); font-size: 18px; }
+      .wrongbook h2 { font-size: 17px; margin: 0 0 12px; display: flex; align-items: center; gap: 8px; }
+      .wrongbook h2::before { content: ""; width: 5px; height: 18px; border-radius: 3px; background: var(--bad); }
+      .wrong-item { border: 1px solid var(--line); border-left: 4px solid var(--bad); border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; background: var(--card); }
+      .wrong-item .wq { font-weight: 700; font-size: 15.5px; margin: 0 0 8px; }
+      .wrong-item p { margin: 4px 0; font-size: 14.5px; }
+      .wrong-item .mine { color: var(--bad); }
+      .wrong-item .right-ans { color: var(--good); font-weight: 600; }
+      .wrong-item .pit { color: var(--warn); font-weight: 600; }
+      .all-right { text-align: center; font-size: 16px; padding: 18px 0 6px; }
+      .result-btns { display: grid; gap: 10px; margin-top: 20px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+
+      <!-- ① 首页 -->
+      <section class="screen active" id="screen-home">
+        <span class="crumb">第六章 · 几何图形初步</span>
+        <h1>七年级上册 · 数学闯关<br /><span class="lesson">第 14 课 立体图形与点线面体</span></h1>
+        <p class="subtitle">12 关闯过去，立体图形、展开图、三视图和点线面体就拿下了。题目每次打开都不完全一样，想靠背答案过关？没门。</p>
+
+        <div class="card">
+          <h2>本课重点</h2>
+          <ul class="keypoints">
+            <li><span class="kn">1</span><span>图形分两大类：各部分<b>不都在同一平面内</b>的是<b>立体图形</b>（长方体、正方体、圆柱、圆锥、球、棱柱、棱锥）；各部分<b>都在同一平面内</b>的是<b>平面图形</b>（三角形、圆、线段、角等）。</span></li>
+            <li><span class="kn">2</span><span>把立体图形沿某些线剪开、展成平面图形，这个平面图形叫它的<b>展开图</b>。正方体的展开图共有 <b>11 种</b>；展开图上<b>相对的两个面不相邻</b>。</span></li>
+            <li><span class="kn">3</span><span>从<b>正面、左面、上面</b>三个方向看立体图形，得到的是平面图形：圆柱从上面看是<b>圆</b>、从正面看是<b>长方形</b>；球从任何方向看都是<b>圆</b>。</span></li>
+            <li><span class="kn">4</span><span><b>点、线、面、体</b>：体由面围成，面有平面也有曲面；面与面相交成<b>线</b>，线与线相交成<b>点</b>；<b>点动成线、线动成面、面动成体</b>。</span></li>
+          </ul>
+        </div>
+
+        <div class="howto">
+          <span>共 <b>12 关</b></span>
+          <span>选择 · 填空 · 分类 · 判断</span>
+          <span>每题都有<b>解析 + 易错点</b></span>
+          <span>错题自动进<b>错题本</b></span>
+        </div>
+
+        <button class="btn" id="btn-start">开始闯关 →</button>
+      </section>
+
+      <!-- ② 答题页 -->
+      <section class="screen" id="screen-quiz">
+        <div class="progress-head">
+          <span class="lvl" id="progress-level">第 1 / 12 关</span>
+          <span class="score">已答对 <b id="progress-score">0</b> 题</span>
+        </div>
+        <div class="bar"><i id="progress-bar"></i></div>
+        <div class="qcard" id="qcard"></div>
+      </section>
+
+      <!-- ③ 结算页 -->
+      <section class="screen" id="screen-result">
+        <div class="card">
+          <div class="stars" id="stars"></div>
+          <p class="result-title" id="result-title"></p>
+          <p class="result-sub" id="result-sub"></p>
+          <div class="wrongbook" id="wrongbook"></div>
+          <div class="result-btns">
+            <button class="btn" id="btn-replay">再玩一次</button>
+            <button class="btn ghost" id="btn-home">回到首页</button>
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <script>
+      "use strict";
+      var LETTERS = ["A", "B", "C", "D"];
+      var state = { idx: 0, correct: 0, wrong: [], questions: [] };
+
+      function randInt(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
+      function esc(s) {
+        return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      }
+
+      /* ============ 题目（Q5、Q8 每次打开随机生成） ============ */
+      function buildQuestions() {
+        var solids = [
+          {
+            stem: "正方体一共有多少条棱？",
+            ans: 12, unit: "条", text: "12 条",
+            explain: "解析思路：正方体上面、下面两个面各有 4 条棱，中间竖着 4 条棱，4 + 4 + 4 = 12，所以正方体有 12 条棱。顺带记住：正方体有 6 个面、8 个顶点。",
+            pitfall: "易错：别把三个数记混——正方体是 6 个面、8 个顶点、12 条棱。"
+          },
+          {
+            stem: "长方体一共有多少个顶点？",
+            ans: 8, unit: "个", text: "8 个",
+            explain: "解析思路：长方体上面有 4 个顶点，下面有 4 个顶点，4 + 4 = 8，一共 8 个顶点。长方体和正方体一样，都是 6 个面、8 个顶点、12 条棱。",
+            pitfall: "易错：正方体是特殊的长方体，面数、顶点数、棱数和长方体完全一样，不用分开记。"
+          },
+          {
+            stem: "三棱柱一共有多少个面？",
+            ans: 5, unit: "个", text: "5 个",
+            explain: "解析思路：三棱柱上下两个底面是三角形，算 2 个面；侧面围着 3 个长方形，2 + 3 = 5，一共 5 个面。",
+            pitfall: "易错：「三棱」说的是底面是三角形，可不是只有 3 个面。"
+          },
+          {
+            stem: "四棱锥一共有多少个顶点？",
+            ans: 5, unit: "个", text: "5 个",
+            explain: "解析思路：四棱锥的底面是四边形，有 4 个顶点；再加上方一个尖顶，4 + 1 = 5，一共 5 个顶点。",
+            pitfall: "易错：数顶点时最容易漏掉顶上那个尖儿，底面几个顶点再加 1 才是总数。"
+          }
+        ];
+        var s3 = solids[randInt(0, solids.length - 1)];
+        return [
+          {
+            tag: "概念 · 选择", cls: "",
+            stem: "下列图形中，属于立体图形的是哪一个？",
+            kind: "choice",
+            options: ["三角形", "圆", "长方体", "角"],
+            answer: 2,
+            explain: "解析思路：看图形的各部分是不是都在同一个平面内。三角形、圆、角都能平摊在一个平面里，是平面图形；长方体有长、宽、高，各部分不在同一平面内，是立体图形。",
+            pitfall: "易错：判断标准是「各部分在不在同一平面内」，不是看图形是圆的还是方的。"
+          },
+          {
+            tag: "概念 · 选择", cls: "",
+            stem: "下列图形中，属于平面图形的是哪一个？",
+            kind: "choice",
+            options: ["正方体", "圆柱", "扇形", "球"],
+            answer: 2,
+            explain: "解析关键：扇形是圆的一部分，各部分都在同一个平面内，是平面图形；正方体、圆柱、球都是立体图形，占有空间。",
+            pitfall: "易错：扇形和圆锥有点像——扇形是平的，圆锥是立体的，别认错。"
+          },
+          {
+            tag: "程序出题 · 填空", cls: "t-gen",
+            stem: s3.stem,
+            kind: "fill",
+            unit: s3.unit,
+            fillAnswer: s3.ans,
+            fillAnswerText: s3.text,
+            explain: s3.explain + "这道题问的图形是程序现场随机抽的，每次打开可能不一样。",
+            pitfall: s3.pitfall
+          },
+          {
+            tag: "视图 · 选择", cls: "t-story",
+            stem: "把一个圆柱放在桌上，从上面看，看到的平面图形是？",
+            kind: "choice",
+            options: ["长方形", "圆", "三角形", "正方形"],
+            answer: 1,
+            explain: "解析思路：圆柱的上下两个底面都是圆。从上面看下去，正对着的是上底面，所以看到的是圆；从正面看才是长方形。",
+            pitfall: "易错：先分清看的方向——圆柱只有从上面或下面看是圆，从侧面看是长方形。"
+          },
+          {
+            tag: "视图 · 选择", cls: "t-story",
+            stem: "把一个圆锥放在桌上，从正面看，看到的平面图形是？",
+            kind: "choice",
+            options: ["圆", "扇形", "三角形", "长方形"],
+            answer: 2,
+            explain: "解析关键：圆锥从正面看，轮廓是尖顶、平底，正是一个三角形。从上面看才是圆，而且圆心处还有一个点，那是圆锥的顶点投下来的。",
+            pitfall: "易错：圆锥的侧面展开图是扇形，但从正面看圆锥不是扇形——展开图和看到的图形是两回事。"
+          },
+          {
+            tag: "展开图 · 选择", cls: "t-find",
+            stem: "关于正方体的展开图，下列说法正确的是？",
+            kind: "choice",
+            options: ["正方体的展开图只有 1 种", "展开图中相对的两个面一定紧挨着", "正方体的展开图共有 11 种", "展开图折起来以后，原来相邻的面反而不相邻了"],
+            answer: 2,
+            explain: "解析思路：正方体沿不同的棱剪开，能得到 11 种不同的展开图；展开图上相邻的面，折回去还是相邻的面；而相对的两个面在展开图上一定不相邻，中间隔着面。",
+            pitfall: "易错：记住一句话——展开图里「相对面不相邻」，挨着的两个面绝不可能是相对面。"
+          },
+          {
+            tag: "分类 · 互动", cls: "",
+            stem: "把下面 6 个图形分分类：每个图形选出它属于「立体图形」「平面图形」还是「两者都是」，全选完再提交。",
+            kind: "classify",
+            items: [
+              { text: "正方体", cat: "立体图形" },
+              { text: "三角形", cat: "平面图形" },
+              { text: "圆柱", cat: "立体图形" },
+              { text: "圆", cat: "平面图形" },
+              { text: "球", cat: "立体图形" },
+              { text: "正方形", cat: "平面图形" }
+            ],
+            explain: "解析要点：立体图形的各部分不都在同一平面内：正方体、圆柱、球；平面图形的各部分都在同一平面内：三角形、圆、正方形。「两者都是」一个都不选——圆柱的侧面展开后是平面图形，但圆柱本身是立体图形。",
+            pitfall: "易错：别把「展开图是平面的」当成「图形本身是平面的」，圆柱、圆锥都是立体图形。"
+          },
+          {
+            tag: "快速判断", cls: "",
+            stem: "三句话，逐句判断对错，全选完再提交。",
+            kind: "judge",
+            items: [
+              { text: "① 「正方体的展开图中，相对的两个面不可能紧挨着」", answer: true },
+              { text: "② 「球从正面、左面、上面看，看到的图形都是圆」", answer: true },
+              { text: "③ 「圆柱从左面看，看到的图形是圆」", answer: false }
+            ],
+            explain: "解析逐句看：① 对，展开图上相对的面一定不相邻；② 对，球从哪个方向看都是圆；③ 错，圆柱从左面看和从正面看一样，都是长方形，只有从上面看才是圆。",
+            pitfall: "易错：第 ③ 句最容易上当——圆柱的圆只在上下两个底面上，从侧面看过去是长方形。"
+          },
+          {
+            tag: "点线面体 · 选择", cls: "t-story",
+            stem: "下列现象中，能说明「面动成体」的是？",
+            kind: "choice",
+            options: ["流星划过夜空，留下一道亮线", "雨刮器在挡风玻璃上扫过，划出一片扇形区域", "长方形纸片绕着它的一条边旋转一周，形成一个圆柱", "粉笔尖在黑板上点出一个点"],
+            answer: 2,
+            explain: "解析关键：长方形是一个「面」，它旋转一周扫过的空间是一个圆柱体，这正是面动成体。流星是点动成线，雨刮器是线动成面，粉笔尖点出的是一个点。",
+            pitfall: "易错：判断时先认清动的到底是点、线还是面，再看它扫出了什么。"
+          },
+          {
+            tag: "概念 · 选择", cls: "",
+            stem: "在几何中，面和面相交得到什么？线和线相交得到什么？",
+            kind: "choice",
+            options: ["线、点", "点、线", "面、线", "线、面"],
+            answer: 0,
+            explain: "解析思路：两个面相交的地方是一条线，比如长方体相邻两个面的交界就是一条棱；两条线相交的地方是一个点。记住：面面交线，线线交点。",
+            pitfall: "易错：别记反了——相交的结果比原来「降一级」：面交出线，线交出点。"
+          },
+          {
+            tag: "展开图 · 选择", cls: "t-find",
+            stem: "一个正方体纸盒，A 面和 C 面是相对的两个面。把纸盒展开成平面图后，A 和 C 在展开图中的位置关系是？",
+            kind: "choice",
+            options: ["紧挨着，共用一条边", "不相邻，中间至少隔着一个面", "正好重叠在一起", "一个在图里，另一个被剪掉了"],
+            answer: 1,
+            explain: "解析关键：相对的两个面在原正方体上不挨着，展开以后也不会挨着，中间至少隔着一个面。这正是判断一个展开图能不能折成正方体的常用办法。",
+            pitfall: "易错：在展开图里找相对面，口诀是「隔一相对」——中间隔着一个面的两个面，往往就是相对面。"
+          },
+          {
+            tag: "综合 · 选择", cls: "t-trap",
+            stem: "下列说法中，错误的是哪一句？",
+            kind: "choice",
+            options: ["球的表面是一个曲面", "长方体由 6 个面围成，这些面都是平面", "圆柱由 3 个面围成：两个底面是平面，侧面是曲面", "圆锥的侧面展开图是一个圆"],
+            answer: 3,
+            explain: "解析逐句看：前三句都对——球的表面是曲面；长方体的 6 个面都是平面；圆柱是两个平面底面加一个曲面侧面。第四句错了：圆锥的侧面展开图是扇形，不是圆。",
+            pitfall: "易错：圆锥从上面看是圆，侧面展开是扇形，两个结论别混在一起。"
+          }
+        ];
+      }
+
+      /* ============ 屏幕切换 ============ */
+      function showScreen(id) {
+        var screens = document.querySelectorAll(".screen");
+        for (var i = 0; i < screens.length; i++) screens[i].classList.remove("active");
+        document.getElementById(id).classList.add("active");
+        window.scrollTo(0, 0);
+      }
+
+      function updateProgress() {
+        document.getElementById("progress-level").textContent = "第 " + (state.idx + 1) + " / 12 关";
+        document.getElementById("progress-score").textContent = state.correct;
+        document.getElementById("progress-bar").style.width = (state.idx / 12 * 100) + "%";
+      }
+
+      function feedbackHTML(q, ok, extraHTML) {
+        return '<div class="feedback show ' + (ok ? "ok" : "no") + '">' +
+          '<p class="fb-title">' + (ok ? "✓ 答对了！" : "✗ 差一点，看看解析") + "</p>" +
+          (extraHTML || "") +
+          '<p class="fb-explain"><b>解析：</b>' + esc(q.explain) + "</p>" +
+          '<p class="fb-pitfall">' + esc(q.pitfall) + "</p></div>" +
+          '<div class="next-zone show"><button class="btn" id="btn-next">' +
+          (state.idx === 11 ? "看成绩 →" : "下一关 →") + "</button></div>";
+      }
+
+      function bindNext() {
+        document.getElementById("btn-next").addEventListener("click", function () {
+          state.idx++;
+          if (state.idx >= 12) { showResult(); }
+          else { updateProgress(); renderQuestion(); }
+        });
+      }
+
+      function recordWrong(q, mineText, rightText) {
+        state.wrong.push({ stem: q.stem, mine: mineText, right: rightText, explain: q.explain, pitfall: q.pitfall });
+      }
+
+      function finishQuestion(q, ok) {
+        if (ok) state.correct++;
+        document.getElementById("progress-score").textContent = state.correct;
+        document.getElementById("progress-bar").style.width = ((state.idx + 1) / 12 * 100) + "%";
+      }
+
+      /* ============ 各题型渲染 ============ */
+      function renderQuestion() {
+        var q = state.questions[state.idx];
+        var box = document.getElementById("qcard");
+        var head = '<span class="tag ' + q.cls + '">' + esc(q.tag) + '</span><p class="stem">' + esc(q.stem) + "</p>";
+        if (q.kind === "choice") renderChoice(box, q, head);
+        else if (q.kind === "fill") renderFill(box, q, head);
+        else if (q.kind === "classify") renderClassify(box, q, head);
+        else if (q.kind === "judge") renderJudge(box, q, head);
+      }
+
+      function renderChoice(box, q, head) {
+        var html = head + '<div class="options">';
+        for (var i = 0; i < q.options.length; i++) {
+          html += '<button class="opt" data-i="' + i + '"><span class="letter">' + LETTERS[i] + '</span><span>' + esc(q.options[i]) + "</span></button>";
+        }
+        html += '</div><div id="fb-zone"></div>';
+        box.innerHTML = html;
+        var opts = box.querySelectorAll(".opt");
+        opts.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var picked = parseInt(btn.getAttribute("data-i"), 10);
+            var ok = picked === q.answer;
+            opts.forEach(function (b, j) {
+              b.disabled = true;
+              if (j === q.answer) b.classList.add("right");
+              else if (j === picked) b.classList.add("wrong");
+              else b.classList.add("dim");
+            });
+            if (!ok) recordWrong(q, q.options[picked], q.options[q.answer]);
+            finishQuestion(q, ok);
+            document.getElementById("fb-zone").innerHTML = feedbackHTML(q, ok);
+            bindNext();
+          });
+        });
+      }
+
+      function renderFill(box, q, head) {
+        box.innerHTML = head +
+          '<div class="fillrow"><input id="fill-input" type="text" inputmode="text" autocomplete="off" placeholder="填数字，带符号" />' +
+          '<span class="unit">' + esc(q.unit) + '</span>' +
+          '<button class="btn" id="btn-fill">提交</button></div>' +
+          '<p class="fill-note">提示：负数别忘了写负号，比如 −5。</p><div id="fb-zone"></div>';
+        var input = document.getElementById("fill-input");
+        input.focus();
+        function submit() {
+          var raw = input.value.trim();
+          if (!raw) { input.focus(); return; }
+          var norm = raw.replace(/[−－–—]/g, "-").replace(/＋/g, "+").replace(/[℃元\s]/g, "");
+          var val = Number(norm);
+          var ok = !isNaN(val) && val === q.fillAnswer;
+          input.disabled = true;
+          document.getElementById("btn-fill").disabled = true;
+          if (!ok) recordWrong(q, raw + " " + q.unit, q.fillAnswerText);
+          finishQuestion(q, ok);
+          var extra = ok ? "" : '<p class="fb-explain">正确答案是 <b>' + esc(q.fillAnswerText) + "</b>。</p>";
+          document.getElementById("fb-zone").innerHTML = feedbackHTML(q, ok, extra);
+          bindNext();
+        }
+        document.getElementById("btn-fill").addEventListener("click", submit);
+        input.addEventListener("keydown", function (e) { if (e.key === "Enter") submit(); });
+      }
+
+      function renderClassify(box, q, head) {
+        var cats = ["立体图形", "平面图形", "两者都是"];
+        var html = head;
+        q.items.forEach(function (item, i) {
+          html += '<div class="cls-row" data-row="' + i + '"><span class="cls-num num">' + esc(item.text) + '</span><span class="seg">';
+          cats.forEach(function (c) {
+            html += '<button data-cat="' + c + '">' + c + "</button>";
+          });
+          html += '</span><span class="row-verdict"></span></div>';
+        });
+        html += '<button class="btn" id="btn-submit" disabled>全部选完才能提交</button><div id="fb-zone"></div>';
+        box.innerHTML = html;
+        var picked = {};
+        var rows = box.querySelectorAll(".cls-row");
+        rows.forEach(function (row) {
+          var i = row.getAttribute("data-row");
+          row.querySelectorAll(".seg button").forEach(function (b) {
+            b.addEventListener("click", function () {
+              row.querySelectorAll(".seg button").forEach(function (x) { x.classList.remove("sel"); });
+              b.classList.add("sel");
+              picked[i] = b.getAttribute("data-cat");
+              var done = Object.keys(picked).length === q.items.length;
+              var sb = document.getElementById("btn-submit");
+              sb.disabled = !done;
+              sb.textContent = done ? "提交" : "全部选完才能提交";
+            });
+          });
+        });
+        document.getElementById("btn-submit").addEventListener("click", function () {
+          var allOk = true, mistakes = [];
+          rows.forEach(function (row) {
+            var i = parseInt(row.getAttribute("data-row"), 10);
+            var item = q.items[i];
+            var mine = picked[i];
+            var okRow = mine === item.cat;
+            row.querySelectorAll(".seg button").forEach(function (b) { b.disabled = true; });
+            var v = row.querySelector(".row-verdict");
+            v.classList.add("show");
+            if (okRow) { row.classList.add("ok-row"); v.classList.add("ok"); v.textContent = "✓ 分对了"; }
+            else {
+              row.classList.add("bad-row"); v.classList.add("no");
+              v.textContent = "✗ 分错了，应属于「" + item.cat + "」";
+              allOk = false;
+              mistakes.push(item.text + "：你选了「" + mine + "」，应为「" + item.cat + "」");
+            }
+          });
+          document.getElementById("btn-submit").style.display = "none";
+          if (!allOk) recordWrong(q, mistakes.join("；"), "立体图形：正方体、圆柱、球；平面图形：三角形、圆、正方形");
+          finishQuestion(q, allOk);
+          document.getElementById("fb-zone").innerHTML = feedbackHTML(q, allOk);
+          bindNext();
+        });
+      }
+
+      function renderJudge(box, q, head) {
+        var html = head;
+        q.items.forEach(function (item, i) {
+          html += '<div class="jd-row" data-row="' + i + '"><span class="jd-text">' + esc(item.text) + '</span>' +
+            '<span class="seg"><button data-v="true">对</button><button data-v="false">错</button></span>' +
+            '<span class="row-verdict"></span></div>';
+        });
+        html += '<button class="btn" id="btn-submit" disabled>全部判断完才能提交</button><div id="fb-zone"></div>';
+        box.innerHTML = html;
+        var picked = {};
+        var rows = box.querySelectorAll(".jd-row");
+        rows.forEach(function (row) {
+          var i = row.getAttribute("data-row");
+          row.querySelectorAll(".seg button").forEach(function (b) {
+            b.addEventListener("click", function () {
+              row.querySelectorAll(".seg button").forEach(function (x) { x.classList.remove("sel"); });
+              b.classList.add("sel");
+              picked[i] = b.getAttribute("data-v") === "true";
+              var done = Object.keys(picked).length === q.items.length;
+              var sb = document.getElementById("btn-submit");
+              sb.disabled = !done;
+              sb.textContent = done ? "提交" : "全部判断完才能提交";
+            });
+          });
+        });
+        document.getElementById("btn-submit").addEventListener("click", function () {
+          var allOk = true, mistakes = [];
+          var marks = ["①", "②", "③"];
+          rows.forEach(function (row) {
+            var i = parseInt(row.getAttribute("data-row"), 10);
+            var item = q.items[i];
+            var okRow = picked[i] === item.answer;
+            row.querySelectorAll(".seg button").forEach(function (b) { b.disabled = true; });
+            var v = row.querySelector(".row-verdict");
+            v.classList.add("show");
+            if (okRow) { row.classList.add("ok-row"); v.classList.add("ok"); v.textContent = "✓ 判断正确"; }
+            else {
+              row.classList.add("bad-row"); v.classList.add("no");
+              v.textContent = "✗ 判断错了，这句是「" + (item.answer ? "对" : "错") + "」的";
+              allOk = false;
+              mistakes.push("第" + marks[i] + "句：你选了「" + (picked[i] ? "对" : "错") + "」，应为「" + (item.answer ? "对" : "错") + "」");
+            }
+          });
+          document.getElementById("btn-submit").style.display = "none";
+          if (!allOk) recordWrong(q, mistakes.join("；"), "①对 ②对 ③错");
+          finishQuestion(q, allOk);
+          document.getElementById("fb-zone").innerHTML = feedbackHTML(q, allOk);
+          bindNext();
+        });
+      }
+
+      /* ============ 结算 ============ */
+      function showResult() {
+        document.getElementById("progress-bar").style.width = "100%";
+        var n = state.correct;
+        var starCount = n >= 11 ? 3 : n >= 8 ? 2 : n >= 5 ? 1 : 0;
+        var starsHTML = "";
+        for (var i = 0; i < 3; i++) starsHTML += '<span class="' + (i < starCount ? "on" : "off") + '">★</span>';
+        document.getElementById("stars").innerHTML = starsHTML;
+        var title = starCount === 3 ? "全关制霸，太稳了！" : starCount === 2 ? "闯关成功，就差一点满星" : starCount === 1 ? "过关了，错题再练练更稳" : "别灰心，看完错题本再战一局";
+        document.getElementById("result-title").textContent = title;
+        document.getElementById("result-sub").innerHTML = "本课共 12 关，你答对了 <b>" + n + "</b> 题";
+        var wb = document.getElementById("wrongbook");
+        if (state.wrong.length === 0) {
+          wb.innerHTML = '<p class="all-right">🎉 一道没错，错题本空空如也——第 14 课《立体图形与点线面体》拿下！</p>';
+        } else {
+          var html = "<h2>错题本（" + state.wrong.length + " 道）</h2>";
+          state.wrong.forEach(function (w, i) {
+            html += '<div class="wrong-item"><p class="wq">' + (i + 1) + ". " + esc(w.stem) + "</p>" +
+              '<p class="mine">你的答案：' + esc(w.mine) + "</p>" +
+              '<p class="right-ans">正确答案：' + esc(w.right) + "</p>" +
+              "<p><b>解析：</b>" + esc(w.explain) + "</p>" +
+              '<p class="pit">' + esc(w.pitfall) + "</p></div>";
+          });
+          wb.innerHTML = html;
+        }
+        showScreen("screen-result");
+      }
+
+      function startGame() {
+        state = { idx: 0, correct: 0, wrong: [], questions: buildQuestions() };
+        updateProgress();
+        renderQuestion();
+        showScreen("screen-quiz");
+      }
+
+      document.getElementById("btn-start").addEventListener("click", startGame);
+      document.getElementById("btn-replay").addEventListener("click", startGame);
+      document.getElementById("btn-home").addEventListener("click", function () { showScreen("screen-home"); });
+    </script>
+  </body>
+</html>
